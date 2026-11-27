@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#343052">
+<title>小队默契实验室｜Team Chemistry Lab</title>
+<style>
+:root{--ink:#332e4c;--muted:#77718b;--purple:#8874b7;--lav:#f1edf8;--cream:#fff8ef;--peach:#f5dfca;--line:#e8e2ef;--green:#719b85}
+*{box-sizing:border-box}body{margin:0;background:#faf8fc;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:12px 16px;font-weight:650}
+.top{background:linear-gradient(135deg,#343052,#5a5078);color:white;padding:28px 18px 34px}
+.wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:#f4dfad;color:#51436d;display:grid;place-items:center;font-size:24px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#d8d1e8}.top h1{font-size:clamp(27px,5vw,42px);margin:24px 0 8px}.top p{color:#e3deee;margin:0;line-height:1.6}.stats{display:flex;gap:10px;margin-top:24px}.stat{background:#ffffff16;border:1px solid #ffffff20;padding:12px 15px;border-radius:14px;min-width:100px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:#ded8ec}
+main{max-width:980px;margin:-15px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 8px 30px #392d5310}.section-title{font-size:15px;font-weight:800;margin:0 0 14px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mode{background:#f7f5fa;border:1px solid var(--line);padding:16px 10px;text-align:center;border-radius:16px;color:var(--ink)}.mode.active{background:#f0eafa;border:2px solid #9a86c3;padding:15px 9px}.mode .emoji{font-size:27px;display:block;margin-bottom:7px}.mode small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.pill{font-size:12px;background:#f1edf8;color:#6e5b98;padding:6px 10px;border-radius:30px;font-weight:700}
+.challenge{background:linear-gradient(150deg,#f7f3fc,#fff9f2);border-radius:18px;padding:24px;text-align:center}.challenge h2{font-size:clamp(20px,3.8vw,29px);line-height:1.5;margin:13px auto 20px;max-width:700px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px auto;max-width:600px}.option{background:white;border:1px solid var(--line);padding:18px;border-radius:16px;font-weight:750}.option span{font-size:28px;display:block;margin-bottom:8px}
+.tip{background:white;text-align:left;border-radius:14px;padding:14px;max-width:700px;margin:18px auto 0;line-height:1.7;font-size:14px}.tip b{display:block;margin-bottom:5px}.actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.primary{background:#7764a4;color:white}.secondary{background:#f1edf6;color:#594d70}.ghost{background:white;border:1px solid var(--line);color:#645a76}.actions button{flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.field{display:flex;gap:8px;align-items:center}.field input,.field select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);max-width:130px}
+.reveal{background:#fff7ec;border-radius:16px;padding:17px;margin-top:16px}.reveal h3{font-size:15px;margin:0 0 8px}.reveal p{font-size:13px;color:#7c6c5e;line-height:1.6;margin:0}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vote-grid label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}.vote-grid input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px}.bar{height:14px;border-radius:20px;overflow:hidden;background:#e8b66d;display:flex;margin:12px 0}.bar-a{background:#8f7ac4}.bar-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.timer{font-size:38px;font-weight:800;letter-spacing:1px;text-align:center;margin:12px}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{background:#f7f5fa;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}.step b{display:block;color:#806ca9;margin-bottom:5px}
+footer{text-align:center;color:#928ba0;font-size:12px;padding:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302b45;color:white;padding:11px 17px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:620px){.panel{padding:17px}.steps{grid-template-columns:1fr 1fr}.stats{gap:7px}.stat{min-width:0;flex:1}.options{gap:8px}.option{padding:13px 8px}.actions button{min-width:42%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><div class="logo">✦</div><div><div class="eyebrow">TEAM CHEMISTRY LAB</div><strong>小队互动工具 · V1.0</strong></div></div>
+ <h1>今天，我们有多默契？</h1><p>每一次答案，都让我们更了解彼此一点。<br>不比输赢，只收集属于我们的小队瞬间。</p>
+ <div class="stats"><div class="stat"><b>3</b><span>游戏模式</span></div><div class="stat"><b id="questionCount">36</b><span>精选问题</span></div><div class="stat"><b>0</b><span>输赢压力</span></div></div>
+</div></header>
+<main>
+ <section class="panel">
+  <h2 class="section-title">01 / 选择游戏模式</h2>
+  <div class="modes" id="modes">
+   <button class="mode active" data-mode="sync"><span class="emoji">💭</span>心有灵犀<small>同步想法</small></button>
+   <button class="mode" data-mode="choice"><span class="emoji">⚖️</span>同步选择<small>二选一</small></button>
+   <button class="mode" data-mode="predict"><span class="emoji">🔮</span>小队预言家<small>猜猜队友</small></button>
+  </div>
+  <p id="modeDesc" style="color:var(--muted);font-size:13px;margin:12px 0 0">同时回答，看看大家是不是想到了一起。</p>
+ </section>
+ <section class="panel">
+  <div class="row"><h2 class="section-title">02 / 活动设置</h2><div class="field"><label for="teamSize">参与人数</label><select id="teamSize"><option>3–5人</option><option selected>6–10人</option><option>11–15人</option><option>16–20人</option><option>20人以上</option></select></div></div>
+  <div class="meta"><span class="pill" id="roundLabel">CHALLENGE 01</span><span style="font-size:12px;color:var(--muted)" id="progress">第 1 / 12 题</span></div>
+  <div class="challenge">
+   <div style="font-size:12px;color:#8874b7;font-weight:800" id="category">💭 心有灵犀</div>
+   <h2 id="question">如果用一种动物形容我们小队，你第一时间想到什么？</h2>
+   <div class="options" id="options" hidden></div>
+   <div class="tip"><b>📣 主持人提示</b><span id="tip">每人独立写下一个动物，倒数3、2、1，同时公布。</span></div>
+   <div class="actions"><button class="ghost" id="copyBtn">复制题目到群聊</button><button class="primary" id="randomBtn">🎲 随机抽一道</button></div>
+  </div>
+  <div class="actions"><button class="secondary" id="prevBtn">上一题</button><button class="primary" id="nextBtn">下一题 →</button></div>
+ </section>
+ <section class="panel" id="resultPanel">
+  <h2 class="section-title">03 / 揭晓默契时刻</h2>
+  <p style="font-size:13px;color:var(--muted);margin-top:-5px">同步公布答案后，可以记录全队选择或开启分享话题。</p>
+  <div id="choiceStats" hidden>
+   <div class="vote-grid"><div><label for="voteA">选择 A 的人数</label><input type="number" min="0" value="0" id="voteA"></div><div><label for="voteB">选择 B 的人数</label><input type="number" min="0" value="0" id="voteB"></div></div>
+   <div id="voteResult" class="reveal" hidden><b>全队选择分布</b><div class="bar"><div class="bar-a" id="barA" style="width:50%"></div></div><div class="bar-labels"><span id="labelA">A · 0%</span><span id="labelB">B · 0%</span></div><p id="voteNote" style="margin-top:9px"></p></div>
+  </div>
+  <div class="reveal"><h3>💗 让默契变成了解</h3><p id="follow">为什么会想到这种动物？它和我们小队有什么相似之处？</p></div>
+  <div class="actions"><button class="ghost" id="copyMemory">复制本轮互动纪念语</button></div>
+ </section>
+ <section class="panel">
+  <div class="row"><h2 class="section-title">04 / 15分钟主持流程</h2><span class="pill">线上 · 线下通用</span></div>
+  <div class="steps"><div class="step"><b>02分钟</b>轻松开场，介绍玩法</div><div class="step"><b>02分钟</b>解释规则，准备作答</div><div class="step"><b>07分钟</b>进行2～3轮挑战</div><div class="step"><b>03分钟</b>分享答案背后的故事</div><div class="step"><b>01分钟</b>留下小队记忆</div></div>
+ </section>
+ <section class="panel">
+  <div class="row"><h2 class="section-title">05 / 主持人倒计时</h2><span class="pill">同步揭晓小助手</span></div>
+  <div class="timer" id="timer">00:10</div><div class="timer-controls"><button class="primary" id="startTimer">开始倒数</button><button class="secondary" id="resetTimer">重置10秒</button></div>
+  <p style="text-align:center;color:var(--muted);font-size:12px">提示大家独立思考，倒数结束后同时公布答案。</p>
+ </section>
+ <footer>小队默契实验室 · 让每个小队，都有属于自己的有趣瞬间 ♥</footer>
+</main>
+<div class="toast" id="toast">已复制</div>
+<script>
+const bank={
+sync:{name:"心有灵犀",emoji:"💭",desc:"同时回答，看看大家是不是想到了一起。",items:[
+["如果用一种动物形容我们小队，你第一时间想到什么？","每人独立写下一个动物，倒数3、2、1，同时公布。","为什么会想到这种动物？它和我们小队有什么相似之处？"],
+["如果今天突然放假24小时，你最想做什么？","每人只能写一个答案，不许提前讨论。","找出答案相同的人，聊聊你们的共同爱好。"],
+["如果我们小队是一种食物，你觉得会是什么？","可以写食物名称，也可以写饮品。","大家给小队选一个最有代表性的名字。"],
+["如果给我们小队选一首主题曲，你会选什么？","写歌名，或用一句歌词表达。","有没有一首歌是大家共同喜欢的？"],
+["如果小队拥有一种超能力，你希望是什么？","每人写一种超能力，同时揭晓。","把大家的答案组合成小队专属超能力。"],
+["如果可以和一位历史人物共进晚餐，你会选谁？","写下人物名字，同时公布。","说说你最想向他请教什么。"],
+["你觉得哪种天气最像最近的自己？","用晴天、多云、阵雨或彩虹等回答。","愿意的话，说说最近的心情。"],
+["如果给今天取一个电影名字，会叫什么？","每人写一个片名式标题。","看看谁的标题最有画面感。"],
+["你最想和队友一起学会哪项新技能？","每人只选一项。","有没有两个人可以结伴尝试？"],
+["如果小队有一个吉祥物，它会是什么？","同时写下动物、物品或角色。","为吉祥物取一个名字。"],
+["最近让你感到幸福的一件小事是什么？","可以只写关键词，不必长篇分享。","听听彼此生活里的小确幸。"],
+["如果用三个字形容理想中的小队，你会选什么？","三个字以内，同时展示。","把大家的答案拼成一句小队宣言。"]
+]},
+choice:{name:"同步选择",emoji:"⚖️",desc:"面对相同选择，看看小队的喜好有多相似。",items:[
+["周末出游，你更想去哪里？","🏖️ 海边","⛰️ 山里","所有人同时举手、亮出手指或发送A/B。","邀请少数派分享为什么喜欢另一种选择。"],
+["一起吃饭，你更倾向于？","🍲 热闹火锅","🍱 精致料理","同时选择A或B。","看看下一次小队聚餐能不能照顾两种喜好。"],
+["你更喜欢哪种团队活动？","🎤 唱歌游戏","🧩 解谜挑战","所有人同时选择。","了解小队里不同的兴趣爱好。"],
+["如果获得一张免费机票，你会选择？","🌆 繁华都市","🌳 自然风光","同时选择A或B。","让大家分享最想去的地方。"],
+["你更愿意拥有哪种能力？","⏰ 时间暂停","✨ 瞬间移动","全员同时公布选择。","用一句话解释自己的选择。"],
+["如果有一天完全不用看手机，你会？","📚 看书、学习","🚶 出门、探索","不讨论，先独立做出选择。","聊聊自己理想中的休息方式。"],
+["你更喜欢哪种天气？","☀️ 阳光明媚","🌧️ 雨天安静","一起亮出选择。","分享这种天气带给自己的感觉。"],
+["收到惊喜礼物，你更期待？","🎁 神秘盲盒","💌 手写卡片","同时公布答案。","聊聊自己最喜欢收到的礼物。"],
+["你更喜欢怎样的旅行节奏？","🗺️ 行程满满","☕ 随心慢逛","同时选择A或B。","看看大家适合怎样一起出行。"],
+["团队完成任务后，你更想？","🍰 一起庆祝","📸 留下合照","独立选择后同时公布。","想象一次大家都喜欢的庆祝方式。"],
+["你更喜欢哪种音乐？","🎸 节奏感强","🎹 舒缓治愈","一起亮出选择。","推荐一首自己喜欢的歌。"],
+["如果拥有一个空闲下午？","🏠 在家放松","🌿 出门走走","同时公布。","看看队友的休息方式有什么不同。"]
+]},
+predict:{name:"小队预言家",emoji:"🔮",desc:"猜猜队友会怎么回答，看看彼此了解多少。",items:[
+["谁最有可能在旅行前做好完整攻略？","每个人写下一位队友的名字，再同时公布。","被提名最多的人分享自己的旅行习惯。"],
+["谁最有可能在群里第一个回复消息？","每人选择一位队友，不能选自己。","看看大家心目中的小队消息担当是谁。"],
+["谁最有可能在关键时刻想出好点子？","写下人选，并准备好理由。","给这位队友一个展示创意的机会。"],
+["谁最可能成为小队的气氛担当？","大家同时公布自己的预测。","邀请被提名者说说自己眼中的小队氛围。"],
+["谁最有可能记住每个人的生日？","同时公布人选，看看大家的印象。","借此机会分享生日，增进了解。"],
+["如果小队去参加综艺，谁最有可能成为总导演？","选出一位队友，不能选自己。","请被选中的队友现场设计一个综艺环节。"],
+["谁最有可能在大家需要帮助时主动出现？","同时写下人选。","说说你曾经感受到的一个温暖瞬间。"],
+["谁最有可能把普通小事变成有趣故事？","每人选一位队友。","邀请被提名的人讲一个最近的小故事。"],
+["谁最可能成为小队的最佳摄影师？","同时公布人选。","看看大家手机里有没有彼此的照片。"],
+["谁最可能记住大家随口说过的小愿望？","每人选一位队友。","聊聊一个希望未来实现的小愿望。"],
+["谁最有可能在陌生环境里快速交到朋友？","同时写下人选。","分享自己认识新朋友的小技巧。"],
+["谁最有可能提出一个意想不到的创意？","每人选一位队友。","让被提名的人现场出一个小队活动点子。"]
+]}
+};
+let mode="sync",index=0,remaining=10,timerId=null;
+const $=id=>document.getElementById(id);
+function render(){
+ const g=bank[mode],item=g.items[index];$("modeDesc").textContent=g.desc;$("category").textContent=g.emoji+" "+g.name;
+ $("question").textContent=item[0];$("progress").textContent=`第 ${index+1} / ${g.items.length} 题`;$("roundLabel").textContent=`CHALLENGE ${String(index+1).padStart(2,"0")}`;
+ const opts=$("options");opts.innerHTML="";
+ if(mode==="choice"){opts.hidden=false;[item[1],item[2]].forEach((v,i)=>{let d=document.createElement("div");d.className="option";let sp=document.createElement("span");sp.textContent=v.split(" ")[0];d.append(sp,document.createTextNode(v.slice(v.indexOf(" ")+1)));opts.append(d)});$("choiceStats").hidden=false;$("voteA").value=0;$("voteB").value=0;updateVotes();}
+ else{opts.hidden=true;$("choiceStats").hidden=true;}
+ $("tip").textContent=mode==="choice"?item[3]:item[1];$("follow").textContent=mode==="choice"?item[4]:item[2];
+ document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+}
+function changeMode(m){mode=m;index=0;render()}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>changeMode(b.dataset.mode)));
+$("prevBtn").onclick=()=>{index=(index-1+bank[mode].items.length)%bank[mode].items.length;render()};
+$("nextBtn").onclick=()=>{index=(index+1)%bank[mode].items.length;render()};
+$("randomBtn").onclick=()=>{let n=Math.floor(Math.random()*bank[mode].items.length);if(bank[mode].items.length>1&&n===index)n=(n+1)%bank[mode].items.length;index=n;render()};
+function currentText(){let i=bank[mode].items[index];return `【小队默契实验室｜${bank[mode].name}】\n${i[0]}\n${mode==="choice"?i[1]+"\n"+i[2]+"\n":""}\n主持提示：${mode==="choice"?i[3]:i[1]}\n分享话题：${mode==="choice"?i[4]:i[2]}`}
+async function copy(text){try{await navigator.clipboard.writeText(text)}catch(e){let t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();document.execCommand("copy");t.remove()}$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1600)}
+$("copyBtn").onclick=()=>copy(currentText());
+$("copyMemory").onclick=()=>copy(`【小队默契实验室】\n今日游戏：${bank[mode].name}\n挑战问题：${bank[mode].items[index][0]}\n我们的交流话题：${mode==="choice"?bank[mode].items[index][4]:bank[mode].items[index][2]}\n今天不比输赢，只为更了解彼此 ❤️`);
+function updateVotes(){let a=Math.max(0,Number($("voteA").value)||0),b=Math.max(0,Number($("voteB").value)||0),t=a+b;if(!t){$("voteResult").hidden=true;return}$("voteResult").hidden=false;let p=Math.round(a/t*100);$("barA").style.width=p+"%";$("labelA").textContent=`A · ${p}%`;$("labelB").textContent=`B · ${100-p}%`;$("voteNote").textContent=`共记录 ${t} 人。不同选择让小队拥有更多元的想法。`}
+$("voteA").oninput=updateVotes;$("voteB").oninput=updateVotes;
+function showTimer(){ $("timer").textContent=`00:${String(remaining).padStart(2,"0")}` }
+$("startTimer").onclick=()=>{if(timerId){clearInterval(timerId);timerId=null;$("startTimer").textContent="继续倒数";return}if(remaining<=0)remaining=10;$("startTimer").textContent="暂停";timerId=setInterval(()=>{remaining--;showTimer();if(remaining<=0){clearInterval(timerId);timerId=null;$("startTimer").textContent="重新倒数";$("timer").textContent="公布答案！"}},1000)};
+$("resetTimer").onclick=()=>{if(timerId)clearInterval(timerId);timerId=null;remaining=10;showTimer();$("startTimer").textContent="开始倒数"};
+$("questionCount").textContent=Object.values(bank).reduce((n,g)=>n+g.items.length,0);
+render();
+</script>
+</body></html>
